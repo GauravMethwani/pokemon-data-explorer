@@ -35,36 +35,36 @@ export default function PokemonDetails({ selected }) {
 
   if (!selected)
     return (
-      <div className="bg-white p-6 rounded-xl shadow-lg border h-fit flex items-center justify-center">
-        <p className="text-gray-500">Select a Pokémon</p>
+      <div className="bg-white p-6 rounded-xl shadow-lg border h-fit flex items-center justify-center w-full">
+        <p className="text-gray-500 text-center text-sm">Select a Pokémon</p>
       </div>
     );
 
   if (loading)
     return (
-      <div className="bg-white p-6 rounded-xl shadow-lg border h-fit flex items-center justify-center">
-        <p>Loading...</p>
+      <div className="bg-white p-6 rounded-xl shadow-lg border h-fit flex items-center justify-center w-full">
+        <p className="text-sm">Loading...</p>
       </div>
     );
 
   return (
-    <div className="bg-white p-6 rounded-xl shadow-lg border h-fit">
+    <div className="bg-white p-4 sm:p-6 rounded-xl shadow-lg border w-full max-w-md mx-auto">
       {/* NAME + IMAGE */}
       <div className="text-center">
-        <h2 className="text-xl font-bold capitalize">{details?.name}</h2>
+        <h2 className="text-lg sm:text-xl font-bold capitalize">{details?.name}</h2>
         <img
           src={details?.sprites.front_default}
-          className="w-24 mx-auto my-4"
+          className="w-20 sm:w-24 mx-auto my-4"
         />
       </div>
 
       {/* TABS */}
-      <div className="flex justify-between gap-4 border-b mb-4 text-sm px-2">
+      <div className="flex justify-between gap-2 sm:gap-4 border-b mb-4 text-xs sm:text-sm overflow-x-auto no-scrollbar">
         {["about", "types", "moves", "game"].map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className={`pb-2 px-2 ${
+            className={`pb-2 px-2 whitespace-nowrap ${
               activeTab === tab
                 ? "border-b-2 border-blue-600 font-semibold text-blue-600"
                 : "text-gray-600 hover:text-black"
@@ -77,7 +77,7 @@ export default function PokemonDetails({ selected }) {
 
       {/* TAB CONTENT */}
       {activeTab === "about" && (
-        <div>
+        <div className="text-sm sm:text-base">
           <p>
             <b>Height:</b> {details?.height}
           </p>
@@ -94,7 +94,7 @@ export default function PokemonDetails({ selected }) {
       )}
 
       {activeTab === "types" && (
-        <div>
+        <div className="text-sm sm:text-base">
           <p className="font-semibold mb-2">Select Type:</p>
           {details?.types.map((t) => (
             <button
@@ -109,19 +109,19 @@ export default function PokemonDetails({ selected }) {
       )}
 
       {activeTab === "moves" && (
-        <p>
+        <p className="text-sm sm:text-base">
           <b>Total Moves:</b> {details?.moves.length}
         </p>
       )}
 
       {activeTab === "game" && (
-        <p>
+        <p className="text-sm sm:text-base">
           <b>Total Game Indices:</b> {details?.game_indices.length}
         </p>
       )}
 
       {activeTab === "typeDetails" && typeInfo && (
-        <div>
+        <div className="text-sm sm:text-base">
           <h3 className="font-semibold mb-2">Type Details</h3>
           <p>
             <b>Moves:</b> {typeInfo.moves}

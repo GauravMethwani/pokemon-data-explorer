@@ -5,6 +5,13 @@ module.exports = {
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
+    safelist: [
+    "bg-gradient-to-b",
+    "from-gray-100",
+    "to-white",
+    "hover:bg-gray-50",
+    "text-blue-600",
+  ],
   theme: {
     extend: {
       backgroundImage: {
